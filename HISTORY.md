@@ -15,3 +15,4 @@ Append-only: add entries at the end, never edit or remove one (CI enforces it). 
 - 2026-11-22 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.12 → 2.6.13, and 1 more) (#17)
 - 2026-11-23 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.13 → 2.6.14, and 1 more) (#18)
 - 2026-11-28 looper issue Register stratum's TenantConfig slice field (4): a build no longer assigns it (tacplus#352) (#9)
+- 2026-11-28 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.15 → 2.6.16, and 1 more) (#19)
