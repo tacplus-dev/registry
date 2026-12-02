@@ -23,7 +23,7 @@ taken all the same.
   tacplus registry register NAME --kind service|vservice --contract <proto repo URL> --visibility public|private --proto-dir .
   ```
 
-  `tacplus.yaml` names the tacplus line this runs with (`tacplus: "2.6"`, the
+  `tacplus.yaml` names the tacplus line this runs with (`tacplus: "2.8"`, the
   latest released line; 2.4 is the first line with `registry register`), and
   `tacplus.lock` pins its exact release and build image by digest (`tacplus pin`
   writes it; move it with `tacplus pin`, in a commit).
