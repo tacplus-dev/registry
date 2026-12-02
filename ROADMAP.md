@@ -9,6 +9,7 @@ Unreleased (no tags); tacplus floor 2.4 (the first line with `tacplus registry r
 ## Next
 - Nothing approved yet.
 - Inherited (looper#264): Register onscreen (the OnScreen backend, a tacplus service in Rust) (#21), the other half of tacplus-dev/onscreen#1, which a ROADMAP.md links and Jody approved; its approval came with it. The looper, 2026-11-30.
+- Inherited (looper#264): Retire GitHub Actions here: planning-files.yml goes to the build pipeline (looper#18) (#28), the other half of tacplus-dev/looper#18, which is approved; its approval came with it (looper#342). The looper, 2026-12-02.
 
 ## Later
 - Nothing recorded yet.
