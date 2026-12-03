@@ -8,11 +8,13 @@ services:
       id: 7
       contract: https://github.com/tacplus-dev/gateway.git
       visibility: public
+      fleet_built: 'dispatches to every service''s surface (`grpc-servers: all`); `tacplus fleet gateway` builds its image'
     - name: kernel
       id: 8
       tenant_slice_field: 1
       contract: https://github.com/tacplus-dev/kernel.git
       visibility: public
+      fleet_built: 'holds every service''s config and state (`states: all`)'
     - name: letsencrypt
       id: 9
       contract: https://github.com/tacplus-dev/letsencrypt.git
@@ -24,6 +26,7 @@ services:
       id: 18
       contract: https://github.com/tacplus-dev/eventbus.git
       visibility: public
+      fleet_built: 'generated from every service''s config and state (`states: all`)'
     - name: timedb
       id: 20
       visibility: private
@@ -37,11 +40,13 @@ services:
       tenant_slice_field: 2
       contract: https://github.com/tacplus-dev/opa.git
       visibility: public
+      fleet_built: 'authorizes every service''s RPCs (`grpc-servers: all`)'
     - name: stratum
       id: 34
       tenant_slice_field: 4
       contract: https://github.com/tacplus-dev/stratum.git
       visibility: public
+      fleet_built: 'subscribes to every record in the fleet (`records: all`)'
     - name: argus
       id: 35
       visibility: private
@@ -55,6 +60,7 @@ services:
       id: 47
       contract: https://github.com/tacplus-dev/operator.git
       visibility: public
+      fleet_built: 'composes every service''s config and state (`states: all`)'
     - name: schematicctl
       id: 48
       visibility: private
@@ -87,6 +93,7 @@ services:
       id: 75
       contract: https://github.com/tacplus-dev/llmproxy.git
       visibility: public
+      fleet_built: admits the callers the fleet stamps into its contract (`LlmProxy`'s `auth_services_from_fleet`)
     - name: doppelganger
       id: 101
       contract: https://github.com/tacplus-dev/doppelganger.git
@@ -103,6 +110,7 @@ services:
       id: 105
       contract: https://github.com/tacplus-dev/gateway.git
       visibility: public
+      fleet_built: the gateway's own webapp, built into its image by `tacplus fleet gateway`
     - name: coop
       id: 106
       contract: https://github.com/tacplus-dev/coop.git
