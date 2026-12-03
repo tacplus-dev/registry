@@ -1,0 +1,7 @@
+the local build of registry 99f15bc, the gates full on base 026e6dd, in the build image it pins, on this looper VM: its full log is /var/lib/looper-cache/work/registry/runs/20261203T022930Z-issue-29/builds/20261203T025952Z-142026300.log
+it is waiting for a build slot: all 2 of this looper VM's (LOOPER_VM_BUILDS) are taken: eventbus#58 65496c4, stratum#57 ec23b37
+[2026-12-03T03:09:53Z] waiting for the local build's verdict: running since 10m
+[2026-12-03T03:19:53Z] waiting for the local build's verdict: running since 20m
+[2026-12-03T03:29:53Z] waiting for the local build's verdict: running since 30m
+[2026-12-03T03:39:53Z] waiting for the local build's verdict: running since 40m
+[2026-12-03T03:49:53Z] waiting for the local build's verdict: running since 50m
