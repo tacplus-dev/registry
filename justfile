@@ -25,6 +25,20 @@ check-registry:
   printf 'registries:\n  - %s\n' "{{justfile_directory()}}" > "$dir/registry.yaml"
   cd "$dir" && {{TACPLUS}} registry --proto-dir .
 
+# Verify that registering a vservice preserves every service's fleet_built reason.
+check-registry-roundtrip:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  mkdir -p target
+  dir=$(mktemp -d target/registry-roundtrip.XXXXXX)
+  trap 'rm -rf "$dir"' EXIT
+  cp registry.yaml "$dir/"
+  "{{TACPLUS}}" registry register roundtripprobe --kind vservice --contract ./roundtripprobe --proto-dir "$dir"
+  grep -Fxq '    - name: roundtripprobe' "$dir/registry.yaml" || { echo "register did not write roundtripprobe" >&2; exit 1; }
+  sed '/^vservices:$/,$d' registry.yaml > "$dir/services.before"
+  sed '/^vservices:$/,$d' "$dir/registry.yaml" > "$dir/services.after"
+  diff -u "$dir/services.before" "$dir/services.after"
+
 gates: check-pin check-registry
 
 clean:
