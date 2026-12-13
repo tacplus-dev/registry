@@ -19,14 +19,18 @@ taken all the same.
   keeps its id forever.
 - **Ids come from tacplus, never by hand.** From a checkout of this repo:
 
+  **Before registering**, run `TACPLUS_BIN=/path/to/tacplus just check-registry-roundtrip`
+  with the compiler you plan to use. The pinned 2.6.18 release can read the
+  registry but drops every `fleet_built` reason on save. Use a compiler that
+  passes the temporary-copy check, such as tacplus built from `b02000fe`.
+  Run the registration command with that same binary and review the diff.
+  The normal gates check that the eight declarations from registry#29 remain.
+  Move the exact release and build image in `tacplus.lock` with `tacplus pin`.
+
   ```bash
-  tacplus registry register NAME --kind service|vservice --contract <proto repo URL> --visibility public|private --proto-dir .
+  /path/to/tacplus registry register NAME --kind service|vservice --contract <proto repo URL> --visibility public|private --proto-dir .
   ```
 
-  `tacplus.yaml` names the tacplus line this runs with (`tacplus: "2.6"`, the
-  latest released line; 2.4 is the first line with `registry register`), and
-  `tacplus.lock` pins its exact release and build image by digest (`tacplus pin`
-  writes it; move it with `tacplus pin`, in a commit).
   Commit the result and open a pull request. Merge is the act of registration.
 - **Config slice fields too.** A service's tenant- or project-scope config slice
   (`(spec.config_slice)`) is a field of the generated `TenantConfig` or

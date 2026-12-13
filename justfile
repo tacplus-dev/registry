@@ -25,7 +25,41 @@ check-registry:
   printf 'registries:\n  - %s\n' "{{justfile_directory()}}" > "$dir/registry.yaml"
   cd "$dir" && {{TACPLUS}} registry --proto-dir .
 
-gates: check-pin check-registry
+# Verify that registering a vservice preserves every service's fleet_built reason.
+check-registry-roundtrip:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  mkdir -p target
+  dir=$(mktemp -d target/registry-roundtrip.XXXXXX)
+  trap 'rm -rf "$dir"' EXIT
+  cp registry.yaml "$dir/"
+  "{{TACPLUS}}" registry register roundtripprobe --kind vservice --contract ./roundtripprobe --proto-dir "$dir"
+  grep -Fxq '    - name: roundtripprobe' "$dir/registry.yaml" || { echo "register did not write roundtripprobe" >&2; exit 1; }
+  sed '/^vservices:$/,$d' registry.yaml > "$dir/services.before"
+  sed '/^vservices:$/,$d' "$dir/registry.yaml" > "$dir/services.after"
+  diff -u "$dir/services.before" "$dir/services.after"
+
+# Regression set from #29. Additional fleet-built services are welcome.
+check-fleet-declarations:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  awk '
+    /^vservices:/ { exit }
+    /^    - name: / { service = $3 }
+    /^      fleet_built: [^ ]/ { declared[service] = 1 }
+    END {
+      n = split("eventbus gateway kernel llmproxy opa operator stratum webapp", required)
+      for (i = 1; i <= n; i++) {
+        if (!(required[i] in declared)) {
+          print "missing fleet_built reason for " required[i] > "/dev/stderr"
+          failed = 1
+        }
+      }
+      exit failed
+    }
+  ' registry.yaml
+
+gates: check-pin check-registry check-fleet-declarations
 
 clean:
   rm -rf target
