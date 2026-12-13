@@ -39,7 +39,27 @@ check-registry-roundtrip:
   sed '/^vservices:$/,$d' "$dir/registry.yaml" > "$dir/services.after"
   diff -u "$dir/services.before" "$dir/services.after"
 
-gates: check-pin check-registry
+# Regression set from #29. Additional fleet-built services are welcome.
+check-fleet-declarations:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  awk '
+    /^vservices:/ { exit }
+    /^    - name: / { service = $3 }
+    /^      fleet_built: [^ ]/ { declared[service] = 1 }
+    END {
+      n = split("eventbus gateway kernel llmproxy opa operator stratum webapp", required)
+      for (i = 1; i <= n; i++) {
+        if (!(required[i] in declared)) {
+          print "missing fleet_built reason for " required[i] > "/dev/stderr"
+          failed = 1
+        }
+      }
+      exit failed
+    }
+  ' registry.yaml
+
+gates: check-pin check-registry check-fleet-declarations
 
 clean:
   rm -rf target
