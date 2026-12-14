@@ -59,7 +59,10 @@ taken all the same.
 `just gates` is what every change to main passes, and what the build pipeline
 runs in the image `tacplus.lock` pins: the pin names an exact release and an
 image by digest, and `registry.yaml` loads as an authority (tacplus refuses a
-name or id that appears twice).
+name or id that appears twice). `just gates` also checks that the eight
+`fleet_built` declarations from registry#29 remain (`check-fleet-declarations`),
+while `check-registry-roundtrip` runs outside the gates, by hand before
+registering (see [Rules](#rules)).
 
 ## Seed
 

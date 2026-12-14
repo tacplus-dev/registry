@@ -19,3 +19,4 @@ Append-only: add entries at the end, never edit or remove one (CI enforces it). 
 - 2026-11-29 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.16 → 2.6.17, and 1 more) (#20)
 - 2026-11-30 looper issue Register onscreen (the OnScreen backend, a tacplus service in Rust) (#21)
 - 2026-12-11 project looper child: `fleet_built: <why>` on the services every fleet builds against its merged protos (kernel, eventbus, gateway, webapp, opa, stratum, operator, llmproxy), the authority tacplus fleet build checks each service's tacplus.yaml `fleet-built: true` against (#29, tacplus-dev/tacplus#1038)
+- 2026-12-13 Jody: the gates check the eight fleet_built declarations remain (check-fleet-declarations), and check-registry-roundtrip checks a tacplus keeps them on registration (#30, part of #29)
