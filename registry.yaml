@@ -87,7 +87,6 @@ services:
       visibility: private
     - name: blobstore
       id: 58
-      contract: https://github.com/tacplus-dev/blobstore.git
       visibility: public
     - name: llmproxy
       id: 75

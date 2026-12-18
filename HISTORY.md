@@ -20,3 +20,4 @@ Append-only: add entries at the end, never edit or remove one (CI enforces it). 
 - 2026-11-30 looper issue Register onscreen (the OnScreen backend, a tacplus service in Rust) (#21)
 - 2026-12-11 project looper child: `fleet_built: <why>` on the services every fleet builds against its merged protos (kernel, eventbus, gateway, webapp, opa, stratum, operator, llmproxy), the authority tacplus fleet build checks each service's tacplus.yaml `fleet-built: true` against (#29, tacplus-dev/tacplus#1038)
 - 2026-12-13 Jody: the gates check the eight fleet_built declarations remain (check-fleet-declarations), and check-registry-roundtrip checks a tacplus keeps them on registration (#30, part of #29)
+- 2026-12-17 agent decision: the current blobstore does not ship in 3.0 (Jody, 2026-12-17); its entry keeps id 58 (append-only) and loses its contract, so tacplus refuses a fleet that lists it (tacplus-dev/operator#105)
