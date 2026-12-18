@@ -11,7 +11,9 @@ may be public, shared with one partner, or private. The registry decides ids, no
 who may read what, and never which implementation a fleet runs: that is the fleet
 manifest's choice, so a fleet may run its own kernel under the same name and id.
 An entry with no contract has no proto home in tacplus-dev; its name and id stay
-taken all the same.
+taken all the same. A contract may also be withdrawn so that no fleet resolves a
+service (tacplus refuses a fleet that lists it); HISTORY.md records why, and only
+that decision's follow-up puts it back.
 
 ## Rules
 
