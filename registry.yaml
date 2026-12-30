@@ -134,6 +134,11 @@ services:
       id: 111
       contract: https://github.com/tacplus-dev/onscreen.git
       visibility: public
+    - name: statedb
+      id: 112
+      contract: https://github.com/tacplus-dev/statedb.git
+      visibility: private
+      fleet_built: Generates the record store for all fleet records
 vservices:
     - name: agentsensor
       field_id: 42
